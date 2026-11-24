@@ -1,4 +1,5 @@
 from board import Board
+from robot import Robot
 
 def main():
     """
@@ -15,6 +16,7 @@ def main():
 
     time_limit = int(input("How long should the computer think about its move (in seconds)? : "))
     print()
+    robot = Robot(time_limit)
 
     board = Board()
     board.print_board()
@@ -33,13 +35,17 @@ def main():
         board.print_board()
 
     winner = " "
-    iteration = 5
 
     # Alternate turns until a winner is found
     while winner == " ":
-        # Computer move (hardcoded temp)
-        bot_move = f"A{iteration}"
-        board.move("X", bot_move)
+        bot_move = robot.make_move(board)
+        if bot_move is None:
+            print("The board is full.")
+            winner = "D"
+            break
+
+        row, col = bot_move
+        board.make_move("X", row, col)
 
         board.print_board()
 
@@ -64,14 +70,18 @@ def main():
 
         if winner == "O":
             break
-
-        iteration -= 1
+        
+        if board.is_full():
+            winner = "D"
+            break
 
     # Display the result of the game
     if winner == "O":
         print("You win!")
+    elif winner == "X":
+        print("You lost!")  
     else:
-        print("You lost!")
+        print("Draw!")
 
     print("Game Over!")
 

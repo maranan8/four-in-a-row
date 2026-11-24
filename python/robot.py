@@ -87,7 +87,48 @@ class Robot:
         """
         Increase the search depth until time runs out
         """
-        pass
+        possible_moves = board.get_possible_moves()
+
+        if not possible_moves:
+            return None
+        
+        best_move = possible_moves[0]
+        depth = 1
+
+        while not self.is_time_up():
+            current_best_move = None
+            current_best_score = float('-inf')
+
+            try:
+                for row, col in possible_moves:
+                    board.make_move("X", row, col)
+
+                    try:
+                        score = self.minimax(
+                            board,
+                            depth-1,
+                            float("-inf"),
+                            float("inf"),
+                            False
+                        )
+                    finally:
+                        board.undo_move(row, col)
+                    
+                    if score > current_best_score:
+                        current_best_score = score
+                        current_best_move = (row, col)
+                    
+                if current_best_move is not None:
+                    best_move = current_best_move
+                
+                depth += 1
+            
+            except TimeoutError:
+                break
+        
+        return best_move
+
+
 
     def evaluate(self, board):
         """
