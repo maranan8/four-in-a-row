@@ -43,10 +43,10 @@ class Board:
             return False
 
         # Check if the cell is occupied
-        if self.grid[row][col] != "-":
+        if self.grid_[row][col] != "-":
             return False
         
-        self.grid[row][col] = player
+        self.grid_[row][col] = player
 
         return True
 
@@ -56,7 +56,7 @@ class Board:
         """
         for row in range(8):
             for col in range(8):
-                current = self.grid[row][col]
+                current = self.grid_[row][col]
 
                 # Skip empty cells
                 if current not in ("X", "O"):
@@ -64,12 +64,12 @@ class Board:
 
                 # Check horizontal
                 if col <= 4:
-                    if all(self.grid[r][c + i] == current for i in range(4)):
+                    if all(self.grid_[row][col + i] == current for i in range(4)):
                         return current
 
                 # Check vertical
                 if row <= 4:
-                    if all(self.grid[r + i][c] == current for i in range(4)):
+                    if all(self.grid_[row + i][col] == current for i in range(4)):
                         return current
         
         return " "
