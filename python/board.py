@@ -3,7 +3,7 @@ class Board:
         """
         Initialize an empty 8x8 board
         """
-        self.grid_ = [["-"] * 8 for _ in range(8)]
+        self.grid = [["-"] * 8 for _ in range(8)]
 
     def print_board(self):
         """
@@ -12,7 +12,7 @@ class Board:
         """
         print("  1 2 3 4 5 6 7 8")
         
-        for row, cells in zip("ABCDEFGH", self.grid_):
+        for row, cells in zip("ABCDEFGH", self.grid):
             print(row, " ".join(cells))
 
         print()
@@ -20,7 +20,7 @@ class Board:
     @staticmethod
     def parse_move(move):
         """
-        Convert a move into row and column indicies
+        Convert a move into row and column indices
         """
         if len(move) != 2:
             return -1, -1
@@ -31,6 +31,25 @@ class Board:
             return -1, -1
 
         return "ABCDEFGH".index(row), int(col) - 1
+
+    def is_full(self):
+        """
+        Check if the board is full
+        """
+        return all("-" not in row for row in self.grid)
+
+    def get_possible_moves(self):
+        """
+        Returns all empty cell coordinates
+        """
+        moves = []
+
+        for row in range(8):
+            for col in range(8):
+                if self.grid[row][col] == "-":
+                    moves.append((row, col))
+
+        return moves
 
     def move(self, player, move):
         """
@@ -43,12 +62,24 @@ class Board:
             return False
 
         # Check if the cell is occupied
-        if self.grid_[row][col] != "-":
+        if self.grid[row][col] != "-":
             return False
         
-        self.grid_[row][col] = player
+        self.make_move(player, row, col)
 
         return True
+
+    def make_move(self, player, row, col):
+        """
+        Place a piece without validation for Minimax
+        """
+        self.grid[row][col] = player
+
+    def undo_move(self, row, col):
+        """
+        Remove a piece from the board
+        """
+        self.grid[row][col] = "-"
 
     def check_for_winner(self):
         """
@@ -56,7 +87,7 @@ class Board:
         """
         for row in range(8):
             for col in range(8):
-                current = self.grid_[row][col]
+                current = self.grid[row][col]
 
                 # Skip empty cells
                 if current not in ("X", "O"):
@@ -64,12 +95,12 @@ class Board:
 
                 # Check horizontal
                 if col <= 4:
-                    if all(self.grid_[row][col + i] == current for i in range(4)):
+                    if all(self.grid[row][col + i] == current for i in range(4)):
                         return current
 
                 # Check vertical
                 if row <= 4:
-                    if all(self.grid_[row + i][col] == current for i in range(4)):
+                    if all(self.grid[row + i][col] == current for i in range(4)):
                         return current
         
         return " "
