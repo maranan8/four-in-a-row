@@ -37,7 +37,16 @@ class Robot:
         
         # Base case
         if self.cutoff_test(board, depth):
-            return self.evaluate(board)
+            score = self.evaluate(board)
+
+            # Prefer faster wins and delay losses
+            if score == 9999:
+                return score + depth
+
+            if score == -9999:
+                return score - depth
+
+            return score
 
         # Computer's turn (MAX)
         if maximizing:
@@ -121,6 +130,9 @@ class Robot:
                 if current_best_move is not None:
                     best_move = current_best_move
                 
+                print(f"Completed depth: {depth}, "
+                        f"Score: {current_best_score}, "
+                        f"Move: {current_best_move}")
                 depth += 1
             
             except TimeoutError:

@@ -14,8 +14,14 @@ def main():
 
     is_player_first = option == "y"
 
-    time_limit = int(input("How long should the computer think about its move (in seconds)? : "))
-    print()
+    while True:
+        time_limit = int(input("How long should the computer think about its move (in seconds)? : "))
+        print()
+        if 1<= time_limit <= 30:
+            break
+
+        print("Time limit must be between 1 and 30 seconds")
+        
     robot = Robot(time_limit)
 
     board = Board()
