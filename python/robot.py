@@ -129,10 +129,7 @@ class Robot:
                     
                 if current_best_move is not None:
                     best_move = current_best_move
-                
-                print(f"Completed depth: {depth}, "
-                        f"Score: {current_best_score}, "
-                        f"Move: {current_best_move}")
+
                 depth += 1
             
             except TimeoutError:
